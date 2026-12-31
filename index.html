@@ -119,10 +119,10 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
 <section id="v-bar" hidden>
 <div class="sec"><h2>Zebra.Bar</h2><img src="img/mono.webp" width="350" height="260" alt=""></div>
-<p class="nota">Cocktails &amp; food. Pedí tu mesa y te confirmamos la reserva por WhatsApp.</p>
+<p class="nota">Cocktails &amp; food. Abre las mismas noches que el boliche. Pedí tu mesa y te confirmamos por WhatsApp.</p>
 <form id="f-bar">
-<label for="b-dia">Día</label><input id="b-dia" type="date">
-<div class="dos"><div><label for="b-hora">Hora</label><input id="b-hora" type="time" value="21:30"></div><div><label for="b-pers">Personas</label><select id="b-pers"></select></div></div>
+<label for="b-dia">Noche</label><select id="b-dia"></select>
+<div class="dos"><div><label for="b-hora">Hora</label><select id="b-hora"></select></div><div><label for="b-pers">Personas</label><select id="b-pers"></select></div></div>
 <label for="b-nom">A nombre de</label><input id="b-nom" autocomplete="name">
 <a class="btn p" id="b-ir" target="_blank" rel="noopener">Reservar en el bar</a>
 </form>
@@ -246,17 +246,19 @@ $('cerrar').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 // Reservas
 const pers=n=>Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');
+// Mesas y bar: solo se reservan las noches prendidas en el calendario. Listas y no campos de fecha/hora, que en iPhone se salen de la pantalla
+const HORAS=['20:00','20:30','21:00','21:30','22:00','22:30','23:00','23:30','00:00'];
 function noches(){
-  const v=$('m-noche').value;
-  $('m-noche').innerHTML=[...new Set(futuros.map(e=>e.f))].map(f=>`<option value="${f}">${largo(f)}: ${de(f).map(e=>esc(e.n)).join(' / ')}</option>`).join('')+'<option value="">Otra noche</option>';
-  if(v&&de(v).length)$('m-noche').value=v;
+  const F=[...new Set(futuros.map(e=>e.f))], op=(id,t)=>{const s=$(id),v=s.value;s.innerHTML=F.map(f=>`<option value="${f}">${t(f)}</option>`).join('')||'<option value="">Noche a definir</option>';if(F.includes(v))s.value=v};
+  op('m-noche',f=>`${largo(f)}: ${de(f).map(e=>esc(e.n)).join(' / ')}`);
+  op('b-dia',largo);
 }
+$('b-hora').innerHTML=HORAS.map(h=>`<option>${h}</option>`).join('');$('b-hora').value='21:30';
 $('m-pers').innerHTML=pers(20);$('m-pers').value=6;$('b-pers').innerHTML=pers(20);$('b-pers').value=2;
-$('b-dia').min=$('b-dia').value=hoy;
 function links(){
   const nom=i=>$(i).value.trim()?` A nombre de ${$(i).value.trim()}.`:'', o=$('m-noche').selectedOptions[0];
   $('m-ir').href=wa(BAR,`Hola! Quiero reservar una mesa VIP. ${o.value?o.textContent:'Noche a definir'}. Somos ${$('m-pers').value}.${nom('m-nom')}`);
-  $('b-ir').href=wa(BAR,`Hola! Quiero reservar en Zebra.Bar${$('b-dia').value?' el '+largo($('b-dia').value).toLowerCase():''}${$('b-hora').value?' a las '+$('b-hora').value:''}. Somos ${$('b-pers').value}.${nom('b-nom')}`);
+  $('b-ir').href=wa(BAR,`Hola! Quiero reservar en Zebra.Bar${$('b-dia').value?' la noche del '+largo($('b-dia').value).toLowerCase():''} a las ${$('b-hora').value}. Somos ${$('b-pers').value}.${nom('b-nom')}`);
 }
 for(const f of ['f-mesas','f-bar']){$(f).oninput=links;$(f).onsubmit=e=>e.preventDefault()}
 function vista(v){
