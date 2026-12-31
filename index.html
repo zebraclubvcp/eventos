@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zebra Club eventos</title>
+<meta name="claude:search" content="Calendario de eventos de Zebra Club, Villa Carlos Paz. Se toca un día y aparecen los eventos de esa noche con botón para comprar la entrada o elegir un RRPP. También arma reservas de mesas VIP y del bar por WhatsApp. Fondo oscuro, dorado y dibujos de cebra; reemplaza a un Linktree.">
+<meta name="theme-color" content="#262626">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+@font-face{font-family:Carlito;src:url(img/carlito-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Carlito;src:url(img/carlito-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--fondo:#262626;--sup:#333;--oro:#ebbc6c;--blanco:#fff;--gris:#c9c9c9;--corte:#7d7d7d;--tinta:#1b1b1b;--ksc:#ff7a3d;--esp:#ff5fa8;--sil:#5cc4ee}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--fondo) url(img/fondo.webp) 0 0/200px;color:var(--blanco);font:17px/1.4 Carlito,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+header,nav,main{width:100%;max-width:520px;margin:0 auto;padding-inline:20px}
+header{display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px}
+h1{margin:0 0 12px;color:var(--oro);display:grid;gap:6px}
+h1 svg{display:block;fill:currentColor;height:clamp(30px,10vw,52px);width:auto}
+.cebra{height:clamp(88px,29vw,150px);width:auto;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{display:flex;gap:8px}
+nav button{flex:1;min-height:48px;background:var(--fondo);border:2px solid var(--oro);color:var(--oro);font:700 17px/1.1 Carlito,Arial,sans-serif;border-radius:8px;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--oro);color:var(--tinta)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{padding-block:20px 32px;flex:1}
+h2,h3,.num{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+h2{font-size:34px}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mes button{width:48px;height:44px;border:0;border-radius:8px;background:var(--sup);color:#fff;font-size:24px;cursor:pointer}
+.mes button:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.grid span{text-align:center;color:var(--gris);font-size:14px}
+.dia{aspect-ratio:1/1.08;border:0;border-radius:8px;background:#303030;color:#a8a8a8;font:400 24px/1 "Bebas Neue",Impact,sans-serif;padding:3px 0 0;cursor:pointer}
+.dia.ev{background:var(--c);color:var(--tinta);font-size:28px}
+.dia.otro:not(.ev){opacity:.45}
+.dia.paso{opacity:.35}
+.dia.hoy{box-shadow:inset 0 0 0 2px #fff}
+.dia[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+.ref{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:15px;color:var(--gris)}
+.ref i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+#noche{margin-top:24px;scroll-margin-top:12px}
+#noche>h2{margin-bottom:12px}
+.card{background:var(--sup);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.cab{background:var(--c);color:var(--tinta);padding:14px 16px 12px}
+.cab h3{font-size:32px}
+.cab p{margin:4px 0 0;font-size:16px;font-weight:700}
+.cue{padding:14px 16px 16px}
+.dat{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dat b{display:block;font:400 26px/1.05 "Bebas Neue",Impact,sans-serif}
+.dat small{font-size:14px;color:var(--gris)}
+.dat div+div{text-align:right}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:6px 10px;border-radius:8px;border:2px solid var(--oro);background:transparent;color:var(--oro);font:700 17px/1.15 Carlito,Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn.p{background:var(--oro);color:var(--tinta);min-height:60px;font-size:20px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.uno{margin-top:8px}.lista{margin-top:28px}
+.lista h2{font-size:28px;padding-top:20px;border-top:2px dashed var(--corte);margin-bottom:6px}
+.fila{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid #444;background:none;color:#fff;font:400 17px/1.2 Carlito,Arial,sans-serif;text-align:left;cursor:pointer;text-decoration:none}
+.fila .num{flex:0 0 58px;font-size:26px;color:var(--c)}
+.fila b{display:block}.fila small{font-size:15px;color:var(--gris)}
+.sec{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px dashed var(--corte);margin-bottom:16px}
+.sec h2{font-size:40px;padding-bottom:12px}.sec img{height:104px;width:auto;display:block}
+label{display:block;margin:14px 0 5px;font-weight:700}
+input,select{width:100%;min-height:50px;border-radius:8px;border:1px solid var(--corte);background:var(--sup);color:#fff;font:400 17px Carlito,Arial,sans-serif;padding:0 12px}
+form .btn{margin-top:18px}form+.btn{margin-top:8px}
+.nota{color:var(--gris);font-size:16px;margin:0 0 6px}
+footer{overflow:hidden;background:linear-gradient(#0a62c4,#0a62c4) bottom/100% 80px no-repeat}
+footer img{display:block;width:max(100%,560px);max-width:none;height:auto;margin-left:50%;transform:translateX(-50%)}
+footer div{background:#0a62c4;margin-top:-1px;padding:14px 20px 26px}
+footer p{max-width:480px;margin:0 auto 10px;font-size:16px;text-align:center}
+.lk{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;max-width:480px;margin:auto}
+.lk a{color:#fff;font-weight:700;min-height:44px;display:flex;align-items:center}
+dialog{margin:auto auto 0;width:100%;max-width:520px;max-height:82vh;border:0;border-radius:16px 16px 0 0;background:#2b2b2b;color:#fff;padding:0 20px 24px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dh{position:sticky;top:0;background:#2b2b2b;padding:16px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.dh h2{font-size:30px}.dh button{width:44px;height:44px;border:0;border-radius:8px;background:#444;color:#fff;font-size:22px;cursor:pointer}
+.rr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:350px){.dia,.dia.ev{font-size:21px}.cab h3{font-size:27px}}
+</style>
+</head>
+<body>
+<header><h1><svg class="g" style="--h:1.028" viewBox="0 -12 3508 896" aria-hidden="true"><path fill-rule="nonzero" d="M29 872L627 872L627 713L268 713L268 701L281 679L615 128L615 0L35 0L35 159L376 159L376 171L29 745ZM1246 713L888 713L888 508L1224 508L1224 361L888 361L888 159L1246 159L1246 0L702 0L702 872L1246 872ZM1651 872L1694 870L1735 864L1772 854L1806 841L1837 825L1864 805L1888 782L1907 757L1923 729L1934 699L1941 666L1943 631L1941 601L1936 573L1928 547L1904 500L1888 480L1869 462L1827 434L1803 424L1752 414L1752 404L1793 391L1830 369L1861 338L1884 300L1899 256L1903 233L1902 177L1896 148L1886 122L1872 98L1855 76L1834 56L1809 40L1781 26L1750 15L1716 7L1638 0L1323 0L1323 872ZM1507 729L1507 487L1596 487L1640 490L1660 495L1693 508L1717 528L1727 541L1740 570L1744 605L1743 625L1735 660L1718 687L1692 708L1676 716L1636 726L1586 729ZM1507 141L1585 141L1624 144L1657 154L1682 169L1692 179L1700 190L1710 217L1713 232L1713 264L1710 279L1699 304L1681 326L1657 342L1628 352L1594 355L1507 355ZM2285 566L2438 872L2648 872L2474 537L2518 513L2555 481L2585 442L2607 396L2615 370L2624 317L2623 244L2615 203L2604 166L2588 132L2567 102L2543 76L2514 53L2481 34L2444 19L2404 9L2360 2L2313 0L2018 0L2018 872L2203 872L2203 567ZM2203 150L2286 150L2329 154L2348 159L2365 167L2394 187L2405 199L2415 214L2428 247L2431 266L2431 308L2428 327L2415 361L2405 376L2380 400L2365 409L2329 422L2286 426L2203 426ZM3254 872L3461 872L3211 0L2980 0L2724 872L2935 872L2980 672L3210 672ZM3090 179L3102 179L3180 529L3010 529Z"/></svg><span class="vh">ZEBRA</span><svg class="g" style="--h:1.028" viewBox="0 -12 2695 896" aria-hidden="true"><path fill-rule="nonzero" d="M462 550L461 576L454 622L440 660L420 690L394 710L380 717L363 721L326 721L307 717L276 700L262 688L251 674L233 637L227 614L220 561L220 311L227 259L233 236L241 216L262 184L290 162L324 151L361 151L377 155L406 171L429 196L446 231L452 251L460 298L461 324L645 308L642 259L634 213L622 171L607 134L587 100L564 70L537 45L506 23L472 7L434 -5L393 -13L348 -15L300 -12L255 -4L214 9L177 28L143 51L114 80L89 113L67 150L51 192L39 238L31 287L29 341L31 585L39 634L51 680L67 722L89 759L114 792L143 821L177 844L214 863L255 876L300 884L348 887L393 885L434 877L472 865L506 849L537 828L564 802L588 773L607 739L623 701L635 660L642 615L646 566ZM1264 713L907 713L907 0L721 0L721 872L1264 872ZM1646 720L1627 719L1610 715L1595 709L1568 689L1548 660L1535 622L1530 599L1527 546L1527 0L1340 0L1340 557L1342 607L1349 653L1361 696L1376 735L1396 769L1420 800L1448 826L1480 847L1516 865L1556 877L1599 884L1646 887L1693 884L1736 877L1776 865L1812 847L1844 826L1872 800L1896 769L1917 735L1932 696L1944 653L1951 607L1953 557L1953 0L1766 0L1766 546L1763 599L1758 622L1745 660L1724 689L1698 709L1665 719ZM2356 872L2399 870L2440 864L2477 854L2511 841L2542 825L2569 805L2593 782L2612 757L2628 729L2639 699L2646 666L2648 631L2646 601L2641 573L2633 547L2609 500L2593 480L2574 462L2532 434L2508 424L2457 414L2457 404L2498 391L2535 369L2566 338L2589 300L2604 256L2608 233L2607 177L2601 148L2591 122L2577 98L2560 76L2539 56L2514 40L2486 26L2455 15L2421 7L2343 0L2028 0L2028 872ZM2212 729L2212 487L2301 487L2345 490L2365 495L2398 508L2422 528L2432 541L2445 570L2449 605L2448 625L2440 660L2423 687L2397 708L2381 716L2341 726L2291 729ZM2212 141L2290 141L2329 144L2362 154L2387 169L2397 179L2405 190L2415 217L2418 232L2418 264L2415 279L2404 304L2386 326L2362 342L2333 352L2299 355L2212 355Z"/></svg><span class="vh">CLUB</span></h1><img class="cebra" src="img/cebra.webp" width="517" height="420" alt=""></header>
+<nav aria-label="Secciones">
+<button data-v="eventos" aria-pressed="true">Eventos</button>
+<button data-v="mesas" aria-pressed="false">Mesas VIP</button>
+<button data-v="bar" aria-pressed="false">Zebra.Bar</button>
+</nav>
+<main>
+<section id="v-eventos">
+<div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><h2 id="mes" aria-live="polite"></h2><button id="sig" aria-label="Mes siguiente">›</button></div>
+<div class="grid" id="grid"></div>
+<p class="ref"><span><i style="background:var(--oro)"></i>Zebra Club</span><span><i style="background:var(--ksc)"></i>Kosmos</span><span><i style="background:var(--sil)"></i>Silent</span><span><i style="background:var(--esp)"></i>Fiestas y artistas</span></p>
+<div id="noche"></div>
+<div class="lista"><h2>Próximas fechas</h2><div id="prox"></div></div>
+</section>
+
+<section id="v-mesas" hidden>
+<div class="sec"><h2>Mesas VIP</h2><img src="img/dj.webp" width="281" height="260" alt=""></div>
+<p class="nota">Elegí la noche y cuántos son. Se abre WhatsApp con el pedido ya escrito y te confirmamos ubicación y valor.</p>
+<form id="f-mesas">
+<label for="m-noche">Noche</label><select id="m-noche"></select>
+<label for="m-pers">Personas</label><select id="m-pers"></select>
+<label for="m-nom">A nombre de</label><input id="m-nom" autocomplete="name">
+<a class="btn p" id="m-ir" target="_blank" rel="noopener">Pedir mesa por WhatsApp</a>
+</form>
+<a class="btn" href="https://zebraclubvcp.github.io/carta/" target="_blank" rel="noopener">Ver carta y botellas</a>
+</section>
+
+<section id="v-bar" hidden>
+<div class="sec"><h2>Zebra.Bar</h2><img src="img/mono.webp" width="350" height="260" alt=""></div>
+<p class="nota">Cocktails &amp; food. Pedí tu mesa y te confirmamos la reserva por WhatsApp.</p>
+<form id="f-bar">
+<label for="b-dia">Día</label><input id="b-dia" type="date">
+<div class="dos"><div><label for="b-hora">Hora</label><input id="b-hora" type="time" value="21:30"></div><div><label for="b-pers">Personas</label><select id="b-pers"></select></div></div>
+<label for="b-nom">A nombre de</label><input id="b-nom" autocomplete="name">
+<a class="btn p" id="b-ir" target="_blank" rel="noopener">Reservar en el bar</a>
+</form>
+<a class="btn" href="https://zebraclubvcp.github.io/carta/" target="_blank" rel="noopener">Ver la carta</a>
+</section>
+</main>
+<footer><img src="img/montanas.webp" width="1300" height="218" alt="">
+<div><p><b>Bernardo D'Elía 150, Villa Carlos Paz</b><br>Mayores de 18, con DNI físico o Mi Argentina.</p>
+<p class="lk"><a href="https://www.google.com/maps/search/?api=1&query=Bernardo+D%27Elia+150%2C+Villa+Carlos+Paz%2C+C%C3%B3rdoba" target="_blank" rel="noopener">Cómo llegar</a><a href="https://www.instagram.com/zebramegusta" target="_blank" rel="noopener">Instagram</a><a href="https://pin.it/15yhtEsvi" target="_blank" rel="noopener">Fotos</a><a href="mailto:zc_cvcarlospaz@hotmail.com">Trabajá con nosotros</a></p></div>
+</footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Elegí tu RRPP</h2><button id="cerrar" aria-label="Cerrar">✕</button></div><p class="nota" id="dq"></p><div class="rr" id="rr"></div></dialog>
+<script>
+{
+// ===== DATOS: lo único que se toca para sumar una fecha o un RRPP =====
+const BAR='5493541206446'; // WhatsApp de bar y mesas VIP
+let CALL=''; // call center: vacío = no se muestra
+const PLANILLA='1li9mvhcIQtLTXGi05x9_Fug1ZOJi89SVfMIZboh99UU'; // id de la planilla de Google; vacío = usa solo los datos de acá abajo
+// t: Zebra | Kosmos | Silent | Fiesta
+let EVENTOS=[
+ {"f": "2026-12-31", "n": "New Year at Zebra", "s": "Año Nuevo", "t": "Fiesta", "h": "02:00", "p": "Desde $30.000", "u": "https://alpogo.com/evento/new-year-at-zebra-zebra-club-3112-30849"},
+ {"f": "2027-01-02", "n": "Saturday at Zebra", "s": "Main Room", "t": "Zebra", "h": "00:30", "p": "Desde $30.000", "u": "https://alpogo.com/evento/saturday-at-zebra-zebra-club-0201-30916"},
+ {"f": "2027-01-02", "n": "Greta Meier", "s": "Kosmos Room · Evegrem · Caram b2b Piyok", "t": "Kosmos", "h": "00:30", "p": "$20.000", "d": "2 x $30.000", "u": "https://alpogo.com/evento/ksc-greta-meier-zebra-club-0201-30919"},
+ {"f": "2027-01-03", "n": "Sunday Mood at Zebra", "s": "Main Room", "t": "Zebra", "h": "00:30", "p": "Desde $30.000", "u": "https://alpogo.com/evento/sunday-mood-at-zebra-zebra-club-0301-30918"},
+ {"f": "2027-01-07", "n": "Polenta", "s": "Fiesta Polenta", "t": "Fiesta", "h": "00:30", "p": "Desde $18.000", "u": "https://venti.live/evento/polenta-carlos-paz-7-de-enero"},
+ {"f": "2027-01-08", "n": "Max Carra", "s": "En Zebra Club", "t": "Fiesta", "h": "00:30"},
+ {"f": "2027-01-09", "n": "Saturday at Zebra", "s": "Main Room", "t": "Zebra", "h": "00:30"},
+ {"f": "2027-01-09", "n": "Brisotti", "s": "KosmosSoundClub", "t": "Kosmos", "h": "00:30", "p": "$20.000", "d": "2 x $30.000", "u": "https://alpogo.com/evento/ksc-brisotti-zebra-club-0901-30934"},
+ {"f": "2027-01-09", "n": "Silent", "s": "Fiesta silent", "t": "Silent", "h": "00:30"},
+ {"f":"2027-01-10","n":"Bresh","s":"Fiesta Bresh","t":"Fiesta","h":"00:30","u":"https://venti.live/evento/bresh-en-carlos-paz-6-de-diciembre","p":"Desde $20.000"},
+ {"f": "2027-01-14", "n": "Polenta", "s": "Fiesta Polenta", "t": "Fiesta", "h": "00:30", "p": "Desde $18.000", "u": "https://venti.live/evento/polenta-carlos-paz-14-de-enero"},
+ {"f": "2027-01-15", "n": "LATM by Tommy Muñoz", "s": "Tommy Muñoz presenta", "t": "Fiesta", "h": "22:00", "p": "$20.000", "u": "https://alpogo.com/evento/latm-by-tommy-munoz-zebra-club-1501-30891"},
+ {"f": "2027-01-16", "n": "Saturday at Zebra", "s": "Main Room", "t": "Zebra", "h": "00:30"},
+ {"f": "2027-01-16", "n": "Ludmila Di Pasquale", "s": "KosmosSoundClub", "t": "Kosmos", "h": "00:30", "p": "$20.000", "d": "2 x $30.000", "u": "https://alpogo.com/evento/ksc-ludmila-di-pasquale-zebra-club-1601-30935"},
+ {"f": "2027-01-16", "n": "Silent", "s": "Fiesta silent", "t": "Silent", "h": "00:30"},
+ {"f":"2027-01-17","n":"Bresh","s":"Fiesta Bresh","t":"Fiesta","h":"00:30","u":"https://venti.live/evento/fiesta-bresh-en-carlos-paz-17-de-enero","p":"Desde $20.000"},
+ {"f": "2027-01-21", "n": "Polenta", "s": "Fiesta Polenta", "t": "Fiesta", "h": "00:30", "p": "Desde $18.000", "u": "https://venti.live/evento/polenta-carlos-paz-21-de-enero"},
+ {"f": "2027-01-23", "n": "Saturday at Zebra", "s": "Main Room", "t": "Zebra", "h": "00:30"},
+ {"f": "2027-01-23", "n": "Nu Zau", "s": "KosmosSoundClub", "t": "Kosmos", "h": "00:30", "p": "$20.000", "d": "2 x $30.000", "u": "https://alpogo.com/evento/ksc-nu-zau-zebra-club-2301-30936"},
+ {"f": "2027-01-23", "n": "Silent", "s": "Fiesta silent", "t": "Silent", "h": "00:30"},
+ {"f":"2027-01-24","n":"Bresh","s":"Fiesta Bresh","t":"Fiesta","h":"00:30","u":"https://venti.live/evento/bresh-en-carlos-paz-24-de-enero","p":"Desde $20.000"},
+ {"f":"2027-01-29","n":"Bresh","s":"Fiesta Bresh","t":"Fiesta","h":"00:30","u":"https://venti.live/evento/fiesta-bresh-en-carlos-paz-29-de-enero","p":"Desde $20.000"},
+ {"f": "2027-01-30", "n": "Saturday at Zebra", "s": "Main Room", "t": "Zebra", "h": "00:30"},
+ {"f": "2027-01-30", "n": "Eze Ramirez", "s": "KosmosSoundClub", "t": "Kosmos", "h": "00:30", "p": "$20.000", "d": "2 x $30.000", "u": "https://alpogo.com/evento/ksc-eze-ramirez-zebra-club-3001-30937"},
+ {"f": "2027-02-05", "n": "Carnavale", "s": "Carnaval en Zebra", "t": "Fiesta", "h": "00:30"},
+ {"f": "2027-02-06", "n": "Carnavale", "s": "Carnaval en Zebra", "t": "Fiesta", "h": "00:30"},
+ {"f": "2027-02-07", "n": "Carnavale", "s": "Carnaval en Zebra", "t": "Fiesta", "h": "00:30"},
+ {"f": "2027-02-08", "n": "Carnavale", "s": "Carnaval en Zebra", "t": "Fiesta", "h": "00:30"}
+];
+// w: número (el mensaje sale con el evento escrito) o link. ksc: vende solo Kosmos
+let RRPP=[
+ {n:'Nico Argañaraz',w:'https://wa.link/nseuaf'},{n:'Juan Cruz Delgado',w:'https://wa.link/3t5bfx'},
+ {n:'Pili Rebolledo',w:'https://wa.me/message/67WEF5HJJ2GRP1'},{n:'Rena Muzi',w:'https://w.app/bbcfdi'},
+ {n:'Trini Schvemer',w:'https://w.app/ruwg1q'},{n:'Emi Santillan Vega',w:'5493855945650'},
+ {n:'Pato Liuzzo',w:'https://wa.me/message/VG4QPWEVM25JM1'},{n:'Loli Indart',w:'https://wa.me/message/ZUJGG6YKIAT7B1'},
+ {n:'Juanchi Iturrieta',w:'542915083592'},{n:'Senta Walter',w:'https://wa.me/message/7MA3IHTJODQIA1'},
+ {n:'Tata Menegazzo',w:'5492915089125'},{n:'Diego Abbate',w:'https://wa.link/y4tao5'},
+ {n:'Renzo Pacher',w:'https://wa.link/g446u5'},{n:'Mili Marta',w:'https://wa.link/w0w3mi'},
+ {n:'Valentina Gugliotta',w:'https://walink.co/5zpt5i'},{n:'Ivan Schnebeerger',w:'https://wa.link/ewhd2i'},
+ {n:'Leonel Araujo',w:'https://wa.link/n0vewi'},{n:'Jaz Barañano',w:'https://wa.link/zkf6e1',ksc:1}
+];
+// ===== FIN DATOS =====
+const $=i=>document.getElementById(i), COL={Zebra:'var(--oro)',Kosmos:'var(--ksc)',Silent:'var(--sil)',Fiesta:'var(--esp)'};
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DIA=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const iso=d=>d.toISOString().slice(0,10), dt=f=>new Date(f+'T12:00:00Z');
+// La noche sigue siendo "hoy" hasta las 6 de la mañana, hora de Carlos Paz (UTC-3)
+const hoy=iso(new Date(Date.now()-9*36e5));
+const wa=(n,t)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
+const corto=f=>{const d=dt(f);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)};
+const largo=f=>DIA[dt(f).getUTCDay()]+' '+corto(f);
+const de=f=>EVENTOS.filter(e=>e.f===f), esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let futuros=EVENTOS.filter(e=>e.f>=hoy);
+const lunes=(y,m)=>{const d=new Date(Date.UTC(y,m,1,12));d.setUTCDate(1-(d.getUTCDay()+6)%7);return d};
+let sel=(futuros[0]||{f:hoy}).f, y=dt(sel).getUTCFullYear(), m=dt(sel).getUTCMonth();
+if(iso(lunes(y,m+1))<=sel){m++;if(m>11){m=0;y++}} // si cae en la semana que ya muestra el mes siguiente, abrir ese
+
+function grilla(){
+  $('mes').textContent=MES[m]+' '+y;
+  let d=lunes(y,m), h=['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(x=>`<span>${x}</span>`).join('');
+  const fin=iso(new Date(Date.UTC(y,m+1,0,12)));
+  while(iso(d)<=fin||d.getUTCDay()!==1){
+    const f=iso(d),ev=de(f),c=ev.map(e=>COL[e.t]);
+    const bg=c.length>1?`background:linear-gradient(135deg,${c.map((x,i)=>`${x} ${i*100/c.length}% ${(i+1)*100/c.length}%`).join(',')})`:c.length?`--c:${c[0]}`:'';
+    h+=`<button class="dia${ev.length?' ev':''}${d.getUTCMonth()!==m?' otro':''}${f<hoy?' paso':''}${f===hoy?' hoy':''}" data-f="${f}" style="${bg}" aria-pressed="${f===sel}" aria-label="${largo(f)}${ev.length?': '+ev.map(e=>esc(e.n)).join(', '):', sin evento cargado'}">${d.getUTCDate()}</button>`;
+    d.setUTCDate(d.getUTCDate()+1);
+  }
+  $('grid').innerHTML=h;
+  const k=y*12+m, ks=EVENTOS.map(e=>dt(e.f).getUTCFullYear()*12+dt(e.f).getUTCMonth()), kh=dt(hoy).getUTCFullYear()*12+dt(hoy).getUTCMonth();
+  $('ant').disabled=k<=kh; $('sig').disabled=k>=Math.max(kh,...ks);
+}
+function noche(){
+  const ev=de(sel), paso=sel<hoy;
+  $('noche').innerHTML=`<h2>${largo(sel)}</h2>`+(ev.length?ev.map(e=>`<article class="card" style="--c:${COL[e.t]}">
+<div class="cab"><h3>${esc(e.n)}</h3><p>${esc(e.s||'')}</p></div><div class="cue">
+<div class="dat"><div><b>${esc(e.h)} hs</b><small>${e.h<'12:00'?'Madrugada del '+DIA[(dt(e.f).getUTCDay()+1)%7].toLowerCase():'Apertura'}</small></div>${e.p?`<div><b>${esc(e.p)}</b><small>${e.d?esc(e.d)+' ':''}+ costo de servicio</small></div>`:''}</div>
+${paso?'<p class="nota">Esta fecha ya pasó.</p>':(e.u?`<a class="btn p" href="${esc(e.u)}" target="_blank" rel="noopener">Comprar entrada</a>`:'')+
+`<div class="${CALL?'dos':'uno'}">${CALL?`<a class="btn" href="${wa(CALL,`Hola! Quiero info de ${e.n}, ${largo(e.f).toLowerCase()}.`)}" target="_blank" rel="noopener">Call center</a>`:''}<button class="btn${e.u?'':' p'}" data-rr="${EVENTOS.indexOf(e)}">Hablar con un RRPP</button></div>`}
+</div></article>`).join(''):`<p class="nota">${paso?'Esta fecha ya pasó.':'Todavía no hay un evento publicado para esta noche.'}</p>`+(paso?'':'<button class="btn" data-rr="-1">Hablar con un RRPP</button>'));
+}
+function ir(f,mover){
+  sel=f;
+  if(mover){y=dt(f).getUTCFullYear();m=dt(f).getUTCMonth()}
+  grilla();noche();
+  $('noche').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+$('grid').onclick=e=>{const b=e.target.closest('[data-f]');if(b)ir(b.dataset.f)};
+$('ant').onclick=()=>{if(--m<0){m=11;y--}grilla()};
+$('sig').onclick=()=>{if(++m>11){m=0;y++}grilla()};
+function lista(){
+  $('prox').innerHTML=futuros.slice(0,lista.t?999:8).map(e=>`<button class="fila" data-f="${e.f}" style="--c:${COL[e.t]}"><span class="num">${corto(e.f)}</span><span><b>${esc(e.n)}</b><small>${DIA[dt(e.f).getUTCDay()]} · ${esc(e.s||'')}</small></span></button>`).join('')||'<p class="nota">Pronto publicamos las próximas fechas.</p>';
+  if(futuros.length>8&&!lista.t)$('prox').innerHTML+='<button class="btn" id="mas" style="margin-top:14px">Ver todas las fechas</button>';
+}
+$('prox').onclick=e=>{if(e.target.id==='mas'){lista.t=1;return lista()}const b=e.target.closest('[data-f]');if(b){ir(b.dataset.f,true);$('noche').scrollIntoView({block:'start'})}};
+// RRPP: el orden cambia en cada visita para repartir los contactos
+const orden=()=>RRPP.map(r=>[Math.random(),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let mezcla=orden();
+$('noche').onclick=e=>{
+  const b=e.target.closest('[data-rr]');if(!b)return;
+  const ev=EVENTOS[b.dataset.rr], q=(ev?ev.n+', ':'')+largo(ev?ev.f:sel).toLowerCase();
+  $('dq').textContent=`Para ${ev?q:'el '+q}. Se abre su WhatsApp.`;
+  $('rr').innerHTML=mezcla.filter(r=>!r.ksc||ev&&ev.t==='Kosmos').map(r=>`<a class="btn" target="_blank" rel="noopener" href="${/^\d+$/.test(r.w)?wa(r.w,`Hola ${r.n.split(' ')[0]}! Quiero info ${ev?'de':'para el'} ${q}.`):esc(r.w)}">${esc(r.n)}</a>`).join('');
+  $('dlg').showModal();
+};
+$('cerrar').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+// Reservas
+const pers=n=>Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');
+function noches(){
+  const v=$('m-noche').value;
+  $('m-noche').innerHTML=[...new Set(futuros.map(e=>e.f))].map(f=>`<option value="${f}">${largo(f)}: ${de(f).map(e=>esc(e.n)).join(' / ')}</option>`).join('')+'<option value="">Otra noche</option>';
+  if(v&&de(v).length)$('m-noche').value=v;
+}
+$('m-pers').innerHTML=pers(20);$('m-pers').value=6;$('b-pers').innerHTML=pers(20);$('b-pers').value=2;
+$('b-dia').min=$('b-dia').value=hoy;
+function links(){
+  const nom=i=>$(i).value.trim()?` A nombre de ${$(i).value.trim()}.`:'', o=$('m-noche').selectedOptions[0];
+  $('m-ir').href=wa(BAR,`Hola! Quiero reservar una mesa VIP. ${o.value?o.textContent:'Noche a definir'}. Somos ${$('m-pers').value}.${nom('m-nom')}`);
+  $('b-ir').href=wa(BAR,`Hola! Quiero reservar en Zebra.Bar${$('b-dia').value?' el '+largo($('b-dia').value).toLowerCase():''}${$('b-hora').value?' a las '+$('b-hora').value:''}. Somos ${$('b-pers').value}.${nom('b-nom')}`);
+}
+for(const f of ['f-mesas','f-bar']){$(f).oninput=links;$(f).onsubmit=e=>e.preventDefault()}
+function vista(v){
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.v===v);
+  for(const x of ['eventos','mesas','bar'])$('v-'+x).hidden=x!==v;
+}
+const deHash=()=>{const v=location.hash.slice(1);vista(['mesas','bar'].includes(v)?v:'eventos')};
+document.querySelector('nav').onclick=e=>{const v=e.target.dataset.v;if(v){vista(v);history.replaceState(null,'','#'+v)}};
+addEventListener('hashchange',deHash);
+const todo=()=>{grilla();noche();lista();noches();links()};
+// ===== Planilla: si responde, manda ella; si no, quedan los datos de arriba =====
+function csv(t){ // filas de un CSV con comillas
+  const F=[[]];let c='',q=false;
+  for(let i=0;i<t.length;i++){const x=t[i];
+    if(q){if(x==='"'){if(t[i+1]==='"'){c+=x;i++}else q=false}else c+=x}
+    else if(x==='"')q=true;else if(x===','){F.at(-1).push(c.trim());c=''}
+    else if(x==='\n'){F.at(-1).push(c.trim());c='';F.push([])}else if(x!=='\r')c+=x}
+  F.at(-1).push(c.trim());return F;
+}
+const hoja=async n=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${PLANILLA}/gviz/tq?tqx=out:csv&headers=1&sheet=${n}`);if(!r.ok)throw r.status;return csv(await r.text()).slice(1)};
+const si=v=>/^s[ií]$/i.test(v||''), link=v=>/^https:\/\//.test(v||'')?v:'';
+const fecha=v=>{const p=(v||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return p?`${p[3]}-${p[2].padStart(2,0)}-${p[1].padStart(2,0)}`:''};
+async function traer(){
+  if(!PLANILLA)return;
+  try{
+    const [f,r,a]=await Promise.all(['Fechas','RRPP','Ajustes'].map(hoja));
+    const ev=f.filter(x=>si(x[0])&&fecha(x[1])&&x[2]).map(x=>({f:fecha(x[1]),n:x[2],s:x[3],t:COL[x[4]]?x[4]:'Fiesta',h:(x[5]||'00:30').padStart(5,0),p:x[6],d:x[7],u:link(x[8])}));
+    ev.sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+    const rr=r.filter(x=>si(x[0])&&x[1]&&x[2]).map(x=>({n:x[1],w:(x[2].match(/^https:\/\/wa\.me\/(\d+)$/)||[])[1]||link(x[2])||x[2].replace(/\D/g,''),ksc:si(x[3])})).filter(x=>x.w);
+    const cc=(a.find(x=>/call center/i.test(x[0]))||[])[1]||'';
+    const nuevo=JSON.stringify([ev,rr,cc]);
+    if(!f.length||nuevo===traer.v)return;
+    traer.v=nuevo;EVENTOS=ev;futuros=ev.filter(e=>e.f>=hoy);RRPP=rr;mezcla=orden();CALL=cc.replace(/\D/g,'');
+    todo();
+  }catch(e){console.warn('Planilla no disponible, se usan los datos guardados',e)}
+}
+addEventListener('visibilitychange',()=>{if(!document.hidden)traer()});
+deHash();todo();traer();
+}
+</script>
+</body>
+</html>
