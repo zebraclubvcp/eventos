@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zebra Club eventos</title>
+<title>Zebra Club | Eventos</title>
+<meta name="description" content="Fechas, entradas, mesas VIP y reservas del bar. Villa Carlos Paz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zebra Club | Eventos">
+<meta property="og:description" content="Fechas, entradas, mesas VIP y reservas del bar.">
+<meta property="og:url" content="https://zebraclubvcp.github.io/eventos/">
+<meta property="og:image" content="https://zebraclubvcp.github.io/eventos/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Calendario de eventos de Zebra Club, Villa Carlos Paz. Se toca un día y aparecen los eventos de esa noche con botón para comprar la entrada o elegir un RRPP. También arma reservas de mesas VIP y del bar por WhatsApp. Fondo oscuro, dorado y dibujos de cebra; reemplaza a un Linktree.">
 <meta name="theme-color" content="#262626">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
@@ -11,13 +18,15 @@
 @font-face{font-family:Carlito;src:url(img/carlito-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Carlito;src:url(img/carlito-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--fondo:#262626;--sup:#333;--oro:#ebbc6c;--blanco:#fff;--gris:#c9c9c9;--corte:#7d7d7d;--tinta:#1b1b1b;--ksc:#ff7a3d;--esp:#ff5fa8;--sil:#5cc4ee}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
+button,input,select{-webkit-appearance:none;appearance:none;margin:0}
 [hidden]{display:none!important}
-body{margin:0;color-scheme:dark;background:var(--fondo) url(img/fondo.webp) 0 0/200px;color:var(--blanco);font:17px/1.4 Carlito,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+body{margin:0;color-scheme:dark;background:var(--fondo) url(img/fondo.webp) 0 0/200px;color:var(--blanco);font:17px/1.4 Carlito,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;overflow-x:clip}
 header,nav,main{width:100%;max-width:520px;margin:0 auto;padding-inline:20px}
 header{display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px}
-h1{margin:0 0 12px;color:var(--oro);display:grid;gap:6px}
-h1 svg{display:block;fill:currentColor;height:clamp(30px,10vw,52px);width:auto}
+h1{margin:0 0 12px;color:var(--oro);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+h1 svg{flex:none;display:block;fill:currentColor;height:clamp(30px,10vw,52px);width:auto}
 .cebra{height:clamp(88px,29vw,150px);width:auto;display:block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 nav{display:flex;gap:8px}
@@ -32,13 +41,13 @@ h2{font-size:34px}
 .mes button:disabled{opacity:.3}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .grid span{text-align:center;color:var(--gris);font-size:14px}
-.dia{aspect-ratio:1/1.08;border:0;border-radius:8px;background:#303030;color:#a8a8a8;font:400 24px/1 "Bebas Neue",Impact,sans-serif;padding:3px 0 0;cursor:pointer}
+.dia{aspect-ratio:1/1.08;min-height:38px;border:0;border-radius:8px;background:#303030;color:#a8a8a8;font:400 24px/1 "Bebas Neue",Impact,sans-serif;padding:3px 0 0;cursor:pointer}
 .dia.ev{background:var(--c);color:var(--tinta);font-size:28px}
 .dia.otro:not(.ev){opacity:.45}
 .dia.paso{opacity:.35}
 .dia.hoy{box-shadow:inset 0 0 0 2px #fff}
 .dia[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
-.ref{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:15px;color:var(--gris)}
+.ref{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:12px 0 0;font-size:15px;color:var(--gris)}
 .ref i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
 #noche{margin-top:24px;scroll-margin-top:12px}
 #noche>h2{margin-bottom:12px}
@@ -63,6 +72,7 @@ h2{font-size:34px}
 .sec h2{font-size:40px;padding-bottom:12px}.sec img{height:104px;width:auto;display:block}
 label{display:block;margin:14px 0 5px;font-weight:700}
 input,select{width:100%;min-height:50px;border-radius:8px;border:1px solid var(--corte);background:var(--sup);color:#fff;font:400 17px Carlito,Arial,sans-serif;padding:0 12px}
+select{padding-right:36px;text-overflow:ellipsis;background:var(--sup) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ebbc6c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
 form .btn{margin-top:18px}form+.btn{margin-top:8px}
 .nota{color:var(--gris);font-size:16px;margin:0 0 6px}
 footer{overflow:hidden;background:linear-gradient(#0a62c4,#0a62c4) bottom/100% 80px no-repeat}
@@ -80,7 +90,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </style>
 </head>
 <body>
-<header><h1><svg class="g" style="--h:1.028" viewBox="0 -12 3508 896" aria-hidden="true"><path fill-rule="nonzero" d="M29 872L627 872L627 713L268 713L268 701L281 679L615 128L615 0L35 0L35 159L376 159L376 171L29 745ZM1246 713L888 713L888 508L1224 508L1224 361L888 361L888 159L1246 159L1246 0L702 0L702 872L1246 872ZM1651 872L1694 870L1735 864L1772 854L1806 841L1837 825L1864 805L1888 782L1907 757L1923 729L1934 699L1941 666L1943 631L1941 601L1936 573L1928 547L1904 500L1888 480L1869 462L1827 434L1803 424L1752 414L1752 404L1793 391L1830 369L1861 338L1884 300L1899 256L1903 233L1902 177L1896 148L1886 122L1872 98L1855 76L1834 56L1809 40L1781 26L1750 15L1716 7L1638 0L1323 0L1323 872ZM1507 729L1507 487L1596 487L1640 490L1660 495L1693 508L1717 528L1727 541L1740 570L1744 605L1743 625L1735 660L1718 687L1692 708L1676 716L1636 726L1586 729ZM1507 141L1585 141L1624 144L1657 154L1682 169L1692 179L1700 190L1710 217L1713 232L1713 264L1710 279L1699 304L1681 326L1657 342L1628 352L1594 355L1507 355ZM2285 566L2438 872L2648 872L2474 537L2518 513L2555 481L2585 442L2607 396L2615 370L2624 317L2623 244L2615 203L2604 166L2588 132L2567 102L2543 76L2514 53L2481 34L2444 19L2404 9L2360 2L2313 0L2018 0L2018 872L2203 872L2203 567ZM2203 150L2286 150L2329 154L2348 159L2365 167L2394 187L2405 199L2415 214L2428 247L2431 266L2431 308L2428 327L2415 361L2405 376L2380 400L2365 409L2329 422L2286 426L2203 426ZM3254 872L3461 872L3211 0L2980 0L2724 872L2935 872L2980 672L3210 672ZM3090 179L3102 179L3180 529L3010 529Z"/></svg><span class="vh">ZEBRA</span><svg class="g" style="--h:1.028" viewBox="0 -12 2695 896" aria-hidden="true"><path fill-rule="nonzero" d="M462 550L461 576L454 622L440 660L420 690L394 710L380 717L363 721L326 721L307 717L276 700L262 688L251 674L233 637L227 614L220 561L220 311L227 259L233 236L241 216L262 184L290 162L324 151L361 151L377 155L406 171L429 196L446 231L452 251L460 298L461 324L645 308L642 259L634 213L622 171L607 134L587 100L564 70L537 45L506 23L472 7L434 -5L393 -13L348 -15L300 -12L255 -4L214 9L177 28L143 51L114 80L89 113L67 150L51 192L39 238L31 287L29 341L31 585L39 634L51 680L67 722L89 759L114 792L143 821L177 844L214 863L255 876L300 884L348 887L393 885L434 877L472 865L506 849L537 828L564 802L588 773L607 739L623 701L635 660L642 615L646 566ZM1264 713L907 713L907 0L721 0L721 872L1264 872ZM1646 720L1627 719L1610 715L1595 709L1568 689L1548 660L1535 622L1530 599L1527 546L1527 0L1340 0L1340 557L1342 607L1349 653L1361 696L1376 735L1396 769L1420 800L1448 826L1480 847L1516 865L1556 877L1599 884L1646 887L1693 884L1736 877L1776 865L1812 847L1844 826L1872 800L1896 769L1917 735L1932 696L1944 653L1951 607L1953 557L1953 0L1766 0L1766 546L1763 599L1758 622L1745 660L1724 689L1698 709L1665 719ZM2356 872L2399 870L2440 864L2477 854L2511 841L2542 825L2569 805L2593 782L2612 757L2628 729L2639 699L2646 666L2648 631L2646 601L2641 573L2633 547L2609 500L2593 480L2574 462L2532 434L2508 424L2457 414L2457 404L2498 391L2535 369L2566 338L2589 300L2604 256L2608 233L2607 177L2601 148L2591 122L2577 98L2560 76L2539 56L2514 40L2486 26L2455 15L2421 7L2343 0L2028 0L2028 872ZM2212 729L2212 487L2301 487L2345 490L2365 495L2398 508L2422 528L2432 541L2445 570L2449 605L2448 625L2440 660L2423 687L2397 708L2381 716L2341 726L2291 729ZM2212 141L2290 141L2329 144L2362 154L2387 169L2397 179L2405 190L2415 217L2418 232L2418 264L2415 279L2404 304L2386 326L2362 342L2333 352L2299 355L2212 355Z"/></svg><span class="vh">CLUB</span></h1><img class="cebra" src="img/cebra.webp" width="517" height="420" alt=""></header>
+<header><h1><svg class="g" style="--h:1.028" width="3508" height="896" preserveAspectRatio="xMinYMid meet" viewBox="0 -12 3508 896" aria-hidden="true"><path fill-rule="nonzero" d="M29 872L627 872L627 713L268 713L268 701L281 679L615 128L615 0L35 0L35 159L376 159L376 171L29 745ZM1246 713L888 713L888 508L1224 508L1224 361L888 361L888 159L1246 159L1246 0L702 0L702 872L1246 872ZM1651 872L1694 870L1735 864L1772 854L1806 841L1837 825L1864 805L1888 782L1907 757L1923 729L1934 699L1941 666L1943 631L1941 601L1936 573L1928 547L1904 500L1888 480L1869 462L1827 434L1803 424L1752 414L1752 404L1793 391L1830 369L1861 338L1884 300L1899 256L1903 233L1902 177L1896 148L1886 122L1872 98L1855 76L1834 56L1809 40L1781 26L1750 15L1716 7L1638 0L1323 0L1323 872ZM1507 729L1507 487L1596 487L1640 490L1660 495L1693 508L1717 528L1727 541L1740 570L1744 605L1743 625L1735 660L1718 687L1692 708L1676 716L1636 726L1586 729ZM1507 141L1585 141L1624 144L1657 154L1682 169L1692 179L1700 190L1710 217L1713 232L1713 264L1710 279L1699 304L1681 326L1657 342L1628 352L1594 355L1507 355ZM2285 566L2438 872L2648 872L2474 537L2518 513L2555 481L2585 442L2607 396L2615 370L2624 317L2623 244L2615 203L2604 166L2588 132L2567 102L2543 76L2514 53L2481 34L2444 19L2404 9L2360 2L2313 0L2018 0L2018 872L2203 872L2203 567ZM2203 150L2286 150L2329 154L2348 159L2365 167L2394 187L2405 199L2415 214L2428 247L2431 266L2431 308L2428 327L2415 361L2405 376L2380 400L2365 409L2329 422L2286 426L2203 426ZM3254 872L3461 872L3211 0L2980 0L2724 872L2935 872L2980 672L3210 672ZM3090 179L3102 179L3180 529L3010 529Z"/></svg><span class="vh">ZEBRA</span><svg class="g" style="--h:1.028" width="2695" height="896" preserveAspectRatio="xMinYMid meet" viewBox="0 -12 2695 896" aria-hidden="true"><path fill-rule="nonzero" d="M462 550L461 576L454 622L440 660L420 690L394 710L380 717L363 721L326 721L307 717L276 700L262 688L251 674L233 637L227 614L220 561L220 311L227 259L233 236L241 216L262 184L290 162L324 151L361 151L377 155L406 171L429 196L446 231L452 251L460 298L461 324L645 308L642 259L634 213L622 171L607 134L587 100L564 70L537 45L506 23L472 7L434 -5L393 -13L348 -15L300 -12L255 -4L214 9L177 28L143 51L114 80L89 113L67 150L51 192L39 238L31 287L29 341L31 585L39 634L51 680L67 722L89 759L114 792L143 821L177 844L214 863L255 876L300 884L348 887L393 885L434 877L472 865L506 849L537 828L564 802L588 773L607 739L623 701L635 660L642 615L646 566ZM1264 713L907 713L907 0L721 0L721 872L1264 872ZM1646 720L1627 719L1610 715L1595 709L1568 689L1548 660L1535 622L1530 599L1527 546L1527 0L1340 0L1340 557L1342 607L1349 653L1361 696L1376 735L1396 769L1420 800L1448 826L1480 847L1516 865L1556 877L1599 884L1646 887L1693 884L1736 877L1776 865L1812 847L1844 826L1872 800L1896 769L1917 735L1932 696L1944 653L1951 607L1953 557L1953 0L1766 0L1766 546L1763 599L1758 622L1745 660L1724 689L1698 709L1665 719ZM2356 872L2399 870L2440 864L2477 854L2511 841L2542 825L2569 805L2593 782L2612 757L2628 729L2639 699L2646 666L2648 631L2646 601L2641 573L2633 547L2609 500L2593 480L2574 462L2532 434L2508 424L2457 414L2457 404L2498 391L2535 369L2566 338L2589 300L2604 256L2608 233L2607 177L2601 148L2591 122L2577 98L2560 76L2539 56L2514 40L2486 26L2455 15L2421 7L2343 0L2028 0L2028 872ZM2212 729L2212 487L2301 487L2345 490L2365 495L2398 508L2422 528L2432 541L2445 570L2449 605L2448 625L2440 660L2423 687L2397 708L2381 716L2341 726L2291 729ZM2212 141L2290 141L2329 144L2362 154L2387 169L2397 179L2405 190L2415 217L2418 232L2418 264L2415 279L2404 304L2386 326L2362 342L2333 352L2299 355L2212 355Z"/></svg><span class="vh">CLUB</span></h1><img class="cebra" src="img/cebra.webp" width="517" height="420" alt=""></header>
 <nav aria-label="Secciones">
 <button data-v="eventos" aria-pressed="true">Eventos</button>
 <button data-v="mesas" aria-pressed="false">Mesas VIP</button>
@@ -90,7 +100,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 <section id="v-eventos">
 <div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><h2 id="mes" aria-live="polite"></h2><button id="sig" aria-label="Mes siguiente">›</button></div>
 <div class="grid" id="grid"></div>
-<p class="ref"><span><i style="background:var(--oro)"></i>Zebra Club</span><span><i style="background:var(--ksc)"></i>Kosmos</span><span><i style="background:var(--sil)"></i>Silent</span><span><i style="background:var(--esp)"></i>Fiestas y artistas</span></p>
+<p class="ref"><span><i style="background:var(--oro)"></i>Zebra Club</span><span><i style="background:var(--ksc)"></i>Kosmos</span><span><i style="background:var(--sil)"></i>Silent</span><span><i style="background:var(--esp)"></i>Fiestas</span></p>
 <div id="noche"></div>
 <div class="lista"><h2>Próximas fechas</h2><div id="prox"></div></div>
 </section>
@@ -203,7 +213,7 @@ function noche(){
   const ev=de(sel), paso=sel<hoy;
   $('noche').innerHTML=`<h2>${largo(sel)}</h2>`+(ev.length?ev.map(e=>`<article class="card" style="--c:${COL[e.t]}">
 <div class="cab"><h3>${esc(e.n)}</h3><p>${esc(e.s||'')}</p></div><div class="cue">
-<div class="dat"><div><b>${esc(e.h)} hs</b><small>${e.h<'12:00'?'Madrugada del '+DIA[(dt(e.f).getUTCDay()+1)%7].toLowerCase():'Apertura'}</small></div>${e.p?`<div><b>${esc(e.p)}</b><small>${e.d?esc(e.d)+' ':''}+ costo de servicio</small></div>`:''}</div>
+<div class="dat"><div><b>${esc(e.h)} hs</b><small>${e.h<'12:00'?'Madrugada del '+DIA[(dt(e.f).getUTCDay()+1)%7].toLowerCase():'Apertura'}</small></div>${e.p?`<div><b>${esc(e.p)}</b><small>${e.d?esc(e.d)+'<br>':''}+ costo de servicio</small></div>`:''}</div>
 ${paso?'<p class="nota">Esta fecha ya pasó.</p>':(e.u?`<a class="btn p" href="${esc(e.u)}" target="_blank" rel="noopener">Comprar entrada</a>`:'')+
 `<div class="${CALL?'dos':'uno'}">${CALL?`<a class="btn" href="${wa(CALL,`Hola! Quiero info de ${e.n}, ${largo(e.f).toLowerCase()}.`)}" target="_blank" rel="noopener">Call center</a>`:''}<button class="btn${e.u?'':' p'}" data-rr="${EVENTOS.indexOf(e)}">Hablar con un RRPP</button></div>`}
 </div></article>`).join(''):`<p class="nota">${paso?'Esta fecha ya pasó.':'Todavía no hay un evento publicado para esta noche.'}</p>`+(paso?'':'<button class="btn" data-rr="-1">Hablar con un RRPP</button>'));
@@ -262,9 +272,9 @@ function csv(t){ // filas de un CSV con comillas
   const F=[[]];let c='',q=false;
   for(let i=0;i<t.length;i++){const x=t[i];
     if(q){if(x==='"'){if(t[i+1]==='"'){c+=x;i++}else q=false}else c+=x}
-    else if(x==='"')q=true;else if(x===','){F.at(-1).push(c.trim());c=''}
-    else if(x==='\n'){F.at(-1).push(c.trim());c='';F.push([])}else if(x!=='\r')c+=x}
-  F.at(-1).push(c.trim());return F;
+    else if(x==='"')q=true;else if(x===','){F[F.length-1].push(c.trim());c=''}
+    else if(x==='\n'){F[F.length-1].push(c.trim());c='';F.push([])}else if(x!=='\r')c+=x}
+  F[F.length-1].push(c.trim());return F;
 }
 const hoja=async n=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${PLANILLA}/gviz/tq?tqx=out:csv&headers=1&sheet=${n}`);if(!r.ok)throw r.status;return csv(await r.text()).slice(1)};
 const si=v=>/^s[ií]$/i.test(v||''), link=v=>/^https:\/\//.test(v||'')?v:'';
